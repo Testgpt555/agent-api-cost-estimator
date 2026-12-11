@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosting &amp; API Cost Estimator</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Hosting &amp; API Cost Estimator</h1>
+  <p class="sub">Estimate monthly and annual cost from your traffic profile and editable rate assumptions.</p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="inputs-h">
+    <h2 id="inputs-h">Traffic profile</h2>
+    <div class="grid">
+      <label>Expected monthly requests
+        <input id="requests" type="number" min="0" step="1000" value="1000000">
+      </label>
+      <label>Average payload size (KB)
+        <input id="payloadKb" type="number" min="0" step="1" value="50">
+      </label>
+      <label>Peak concurrency
+        <input id="concurrency" type="number" min="0" step="1" value="50">
+      </label>
+      <label>Storage needed (GB)
+        <input id="storageGb" type="number" min="0" step="1" value="100">
+      </label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="rates-h">
+    <h2 id="rates-h">Rate assumptions (editable)</h2>
+    <div class="grid">
+      <label>Per-request price (USD per 1M requests)
+        <input id="ratePerMillion" type="number" min="0" step="0.01" value="0.20">
+      </label>
+      <label>Egress price (USD per GB)
+        <input id="rateEgressGb" type="number" min="0" step="0.001" value="0.09">
+      </label>
+      <label>Storage price (USD per GB-month)
+        <input id="rateStorageGb" type="number" min="0" step="0.001" value="0.023">
+      </label>
+      <label>Concurrency price (USD per unit-month)
+        <input id="rateConcurrency" type="number" min="0" step="0.01" value="0.50">
+      </label>
+      <label>Tier 1 free requests (per month)
+        <input id="tier1Free" type="number" min="0" step="1000" value="100000">
+      </label>
+      <label>Tier 2 price (USD per 1M requests)
+        <input id="tier2Rate" type="number" min="0" step="0.01" value="0.15">
+      </label>
+      <label>Tier 2 cap (requests per month)
+        <input id="tier2Cap" type="number" min="0" step="1000" value="5000000">
+      </label>
+      <label>Tier 3 price (USD per 1M requests)
+        <input id="tier3Rate" type="number" min="0" step="0.01" value="0.10">
+      </label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="model-h">
+    <h2 id="model-h">Pricing model</h2>
+    <div class="models" role="radiogroup" aria-label="Pricing model">
+      <label><input type="radio" name="model" value="perRequest" checked> Per-request</label>
+      <label><input type="radio" name="model" value="perGb"> Per-GB (egress)</label>
+      <label><input type="radio" name="model" value="tiered"> Tiered</label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="result-h">
+    <h2 id="result-h">Estimate</h2>
+    <div class="totals">
+      <div class="total"><span class="label">Monthly</span><span id="monthlyTotal" class="value">$0.00</span></div>
+      <div class="total"><span class="label">Annual</span><span id="annualTotal" class="value">$0.00</span></div>
+    </div>
+    <table class="breakdown">
+      <caption>Line-item breakdown (monthly)</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Cost</th></tr></thead>
+      <tbody id="breakdownBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card" aria-labelledby="sens-h">
+    <h2 id="sens-h">Sensitivity</h2>
+    <table class="sensitivity">
+      <caption>Monthly cost at scaled traffic</caption>
+      <thead><tr><th scope="col">Scenario</th><th scope="col">Requests</th><th scope="col">Monthly cost</th><th scope="col">Annual cost</th></tr></thead>
+      <tbody id="sensitivityBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer><p>All figures are estimates from your own rate assumptions. Verify against provider pricing before committing.</p></footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
